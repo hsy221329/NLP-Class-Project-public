@@ -1,0 +1,77 @@
+.floorHeader .hostAccess{white-space:nowrap;gap:5px}
+.profileRail{padding:18px;container-type:inline-size}
+.profileRail .publicSheets{align-items:start;gap:20px 14px}
+.profileRail .sheet{max-width:240px;box-shadow:0 1px 7px #0d302826}
+.profileRail .publicSheets b{font-size:13px;line-height:1.45;min-height:1.45em}
+.table .prelude .pad{padding-block:clamp(20px,3.1vh,32px)}
+.prelude.originalWelcome .pad h2{font-size:26px;margin:9px 0 12px}
+.prelude.originalWelcome .pad .lead{font-size:16px;line-height:1.88}
+.hostSplit,.firstRow,.showProfile{display:flex;align-items:center;gap:10px}
+.hostSplit{justify-content:space-between;flex-wrap:wrap}
+.firstNotes{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.firstNotes .hostSplit h3{margin:0}
+.firstNotes>p{font-size:14px;color:var(--muted);margin:4px 0 14px}
+.firstRow+.firstRow{margin-top:9px}
+.firstRow input{flex:1;min-width:0;font-size:14px;padding:8px 11px;background:#fcfcf8;border-radius:8px}
+.firstRow .showProfile{width:124px;font-size:14px;justify-content:flex-start;font-weight:550;color:var(--brand);border-radius:7px}
+.showProfile .icon{margin-left:auto;color:var(--muted)}
+.showProfile:hover{background:var(--mist)}
+.showProfile .avatar{width:31px;height:31px;font-size:15px}
+.firstMemo{margin-bottom:12px;overflow-wrap:anywhere}
+.firstMemo>div{font-size:14px;line-height:1.8;margin:5px 0}
+.firstMemo .link{margin-left:6px}
+.originalGloss{display:block;line-height:1.75;margin-bottom:10px}
+.openingAgain{margin:15px 0}
+.openingAgain summary,.moreQs summary{cursor:pointer;color:var(--brand);font-size:13px}
+.recapLink{margin:4px 0 10px;font-size:13px}
+.stagePrompt .recapLink{display:flex}
+dialog.hostRecap,dialog.askHost{width:min(560px,94vw)}
+.recapRows article{padding:13px 0;border-bottom:1px solid var(--line)}
+.recapRows article:last-child{border-bottom:0;padding-bottom:0}
+.recapRows b,.hostSplit b{color:var(--brand);font-size:15px}
+.recapRows .myGuess{background:#eff4eb;border-radius:6px;padding:4px 10px;font-size:14px;color:#345b4a}
+.hostRecap .kicker{font-size:13px;color:var(--brand)}
+dialog.askHost[open]{display:flex;flex-direction:column;max-height:min(90dvh,780px);overflow:hidden}
+.askHost .dialogBar,.askHost .hostInput{flex:none}
+#hostScroll{min-height:0;overflow-y:auto;padding:20px 24px;overscroll-behavior:contain}
+#hostScroll>.muted{margin-top:6px}
+.quickQs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.quickQs button{border-radius:8px;padding:8px 12px;font-size:13px;border:1px solid #cddcd3;background:#f6f9f4;color:var(--brand)}
+.quickQs button:hover{background:var(--mist)}
+.hintBlock{background:#f7f5ee;padding:13px 15px;border-radius:10px;margin-top:14px}
+.hintBlock button{margin-top:8px;background:#e4e7db;font-size:13px}
+.tipLine{padding:8px 0 3px}
+.tipLine small{color:#795238}
+.tipLine p,.hostPair p{font-size:15px;line-height:1.8}
+.hostPair{margin-top:17px;display:flow-root}
+.hostQ{background:#e4efe8;border:1px solid #d2e3d9;border-radius:12px 4px 12px 12px;max-width:89%;width:fit-content;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px auto}
+.hostPair small{display:block;color:var(--brand);font-size:12px;margin-bottom:5px}
+.hostInput{padding:14px 20px 16px;background:#fafaf6;border-top:1px solid var(--line)}
+.hostInput .inputRow{background:white}
+.hostInput small{display:block;margin-top:7px;font-size:12px;line-height:1.55}
+.askHost #hostQuestion{font-size:15px;line-height:1.6;padding:0;border:0;margin:0;resize:none;outline:0;min-width:0}
+.askHost button.send{background:var(--brand);color:white;width:36px;height:36px}
+@media(max-width:690px){
+ .floorHeader:has(.hostAccess){gap:5px;padding-inline:10px}
+ .floorHeader:has(.hostAccess) small{white-space:nowrap}
+ .floorHeader:has(.hostAccess) [data-do=goal]{display:none}
+ .floorHeader:has(.hostAccess) .mobileBook{padding:7px}
+ .hostAccess .icon{display:none}
+ .floorHeader:has(.hostAccess) .seatMe{min-width:0}
+ .floorHeader:has(.hostAccess) .seatMe strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .firstRow .showProfile{width:104px;gap:6px}
+ .firstRow .showProfile .avatar{width:25px;height:25px;font-size:13px}
+ .firstRow input{font-size:13px}
+ .prelude.originalWelcome .pad .lead{font-size:15px;line-height:1.75}
+ .prelude.originalWelcome .pad h2{font-size:22px}
+ .firstNotes{margin-top:14px;padding-top:13px}
+ #hostScroll,.askHost .hostInput{padding:13px 15px}
+ .askHost .dialogBar{padding:10px 12px 10px 16px}
+ .quickQs button{padding:7px 9px}
+ .hostSplit small{font-size:12px}
+}
+@media(max-width:370px){
+ .floorHeader:has(.hostAccess) .seatMe .avatar{display:none}
+ .floorHeader .hostAccess{padding-inline:2px}
+ .firstRow{gap:5px}
+}

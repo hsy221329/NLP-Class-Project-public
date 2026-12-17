@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#103942"/><stop offset=".55" stop-color="#337870"/><stop offset="1" stop-color="#092d35"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff3b1"/><stop offset="1" stop-color="#ef9561"/>
+    </linearGradient>
+    <linearGradient id="box">
+      <stop stop-color="#932f1c"/><stop offset=".45" stop-color="#ec632d"/><stop offset=".85" stop-color="#c04123"/><stop offset="1" stop-color="#742822"/>
+    </linearGradient>
+    <pattern id="grain" width="13" height="17" patternUnits="userSpaceOnUse">
+      <path d="M2 4h1M9 12h2M6 8h.7" stroke="#ffeeab" opacity=".27" stroke-width="1.4"/>
+    </pattern>
+    <g id="cloud" stroke="#fcdf96" stroke-width="2" stroke-linecap="round">
+      <path d="M0 0h56a16 16 0 1 1-13-25 23 23 0 0 1 40-10 29 29 0 0 1 53 0 20 20 0 1 1 10 35H82m-54 8h152m-78 9h105"/>
+      <path d="M0 -9h55a6 6 0 1 0-6-6m56-1c17 4 20-23 1-23-12 0-16 12-16 19"/>
+    </g>
+    <g id="roof">
+      <path d="M0 0q62 27 170-41l13-23 13 23Q306 25 366 0q-14 21-61 31H58Q14 20 0 0" fill="#143d41"/>
+      <path d="M0 0q38 19 153-30M366 0q-38 19-153-30" stroke="#99b291" stroke-width="3"/>
+      <path d="M70 24h222v118H70z" fill="#113537"/>
+      <path d="M91 41h173v50H91z" fill="#efad61"/>
+      <path d="M110 40v54m22-54v54m22-54v54m22-54v54m22-54v54m22-54v54m22-54v54M90 67h177" stroke="#17433d" stroke-width="6"/>
+    </g>
+    <g id="tier">
+      <path d="M-164 0h328l-5 74c-4 46-312 46-318 0z" fill="url(#box)" stroke="#60251b" stroke-width="5"/>
+      <path d="M-161 57c9 46 315 46 322 0M-161 70c9 46 315 46 322 0" stroke="#ffb950" stroke-width="4"/>
+      <ellipse rx="164" ry="34" fill="#88311d" stroke="#f9bb54" stroke-width="6"/>
+      <ellipse rx="143" ry="23" fill="#451f1d"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v900H0z"/>
+  <circle cx="316" cy="348" r="225" fill="url(#sun)"/>
+  <circle cx="316" cy="348" r="237" stroke="#ebc67d" stroke-width="2"/>
+  <use href="#cloud" transform="translate(-45 272) scale(1.2)"/>
+  <use href="#cloud" transform="translate(428 202) scale(1.1)"/>
+  <use href="#cloud" transform="translate(364 92) scale(.5)"/>
+  <path d="M-20 447Q110 330 206 446T444 415T630 382V900H0" fill="#538681"/>
+  <use href="#roof" transform="translate(-138 452)"/>
+  <use href="#roof" transform="translate(405 418) scale(.75)"/>
+  <use href="#roof" transform="translate(340 550) scale(1.1)"/>
+  <path d="M0 608q330 95 600-14v306H0z" fill="#102f34"/>
+  <g transform="translate(302 452) rotate(-9)">
+    <use href="#tier" y="77"/>
+    <use href="#tier"/>
+    <path d="M-138 165V-57Q-138-87-110-87H110q28 0 28 30v222" stroke="#522b21" stroke-width="23" stroke-linecap="round"/>
+    <path d="M-142 157V-57Q-142-92-110-92H110q22 0 26 24" stroke="#f39d4c" stroke-width="4"/>
+    <path d="M-146 150h16m260 0h16" stroke="#edbb63" stroke-width="10"/>
+    <g transform="translate(0 -106) rotate(15)">
+      <path d="M-159 0c32-72 286-72 318 0v20c-32 37-286 37-318 0z" fill="url(#box)" stroke="#6e2d22" stroke-width="5"/>
+      <path d="M-160 6c10 37 310 37 320 0" stroke="#ffce6f" stroke-width="6"/>
+      <ellipse cy="-41" rx="32" ry="13" fill="#522b21" stroke="#edbb63" stroke-width="5"/>
+    </g>
+    <g transform="translate(3 100) rotate(4)">
+      <path d="M0-60 58 0 0 60-58 0z" fill="#ffdd88" stroke="#672e21" stroke-width="4"/>
+      <circle r="31" stroke="#aa3b21" stroke-width="3"/>
+      <path d="M-18 10q32-2 34-33-28 4-34 33m-3 8 24-28" stroke="#aa3b21" stroke-width="5"/>
+    </g>
+  </g>
+  <g transform="translate(294 275) rotate(-27)">
+    <path d="M-55 65Q-38-49 98-30L59-10 94-14 58 9Q52 40-13 46l24-16-34 18z" fill="#fff3cc" stroke="#ce713d" stroke-width="3"/>
+    <path d="M-80 89Q-22 4 63-16" stroke="#b65e36" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g stroke="#fff2bf" stroke-width="5" stroke-linecap="round">
+    <path d="m156 292-36-11m57-12-16-31m242 62 42-23m-51 6 8-30"/>
+    <path d="M68 528h48m-96 14h72m375-78h92m-44 15h67" opacity=".7"/>
+  </g>
+  <path fill="url(#grain)" d="M0 0h600v900H0z"/>
+</svg>

@@ -1,0 +1,142 @@
+/* Scale reading surfaces, leaving compact navigation and the original scans intact. */
+.gameMode :is(.bubble,.pageText,.pairText){font-size:calc(16px * var(--textScale))}
+.gameMode :is(.stagePrompt,.sheetText,.cardText,.hostPair p,.tipLine p,.hostQ,.dialogBody p),.gameMode .originalHost p.pre,.gameMode .pad p,
+.gameMode #draft,.gameMode .askHost #hostQuestion{font-size:calc(15px * var(--textScale))}
+.gameMode :is(.citation,.excerpt,.timeItem,.firstMemo>div,.introText,.lineMeta strong,.drawRoom .pad>p),
+.gameMode #notes{font-size:calc(14px * var(--textScale))}
+.gameMode .inlineQuote{font-size:calc(13px * var(--textScale))}
+.gameMode :is(.sheetView,.reader) .sheetText,.gameMode .pad .lead{font-size:calc(17px * var(--textScale))}
+.gameMode .publicSheets .sheetText{font-size:calc(14px * var(--textScale))}
+.gameMode .reader .pageText{font-size:calc(18px * var(--textScale))}
+
+.fontToggle{padding:6px 8px;gap:3px;border-radius:8px;color:var(--brand);font-size:14px;font-weight:550;white-space:nowrap}
+.fontToggle:hover,.fontToggle:has(+ :popover-open){background:var(--mist)}
+#fontMenu{position:fixed;inset:56px clamp(10px,20vw,152px) auto auto;margin:0;width:min(216px,79vw);padding:13px 16px;max-height:calc(100dvh - 64px);
+  color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 30px #0c342529}
+#fontMenu>div{display:flex;align-items:center;justify-content:space-between}
+#fontMenu output{font-weight:600;font-variant-numeric:tabular-nums}
+#fontMenu .soft{padding:9px 13px;margin:8px 0 10px}
+#fontMenu small{display:block;font-size:12px;text-align:center}
+
+/* On very short windows the floor itself can scroll to reveal the controls. */
+.floor:has(.draftGrip){overflow-y:auto}
+.floor:has(.draftGrip)>#scrollZone{flex:1 0 96px}
+.floor:has(.draftGrip) :is(#compose,#activity){flex:none}
+.compose:has(.draftGrip){padding-top:18px;position:relative}
+.compose .draftGrip{position:absolute;inset:-1px 0 auto;height:18px;display:grid;place-items:center;
+  cursor:row-resize;touch-action:none;user-select:none;outline-offset:-3px}
+.draftGrip:before{content:"";width:56px;height:4px;background:#b7c8be;border-radius:6px}
+.draftGrip:is(:hover,:focus-visible,:active):before{background:var(--brand)}
+.compose:has(.draftGrip) #draft{min-height:37px;max-height:none}
+@media(max-width:880px){
+  /* Intrinsic widths of a large-font bubble must not widen the viewport. */
+  .table{grid-template-columns:minmax(0,1fr)}
+  .msg{grid-template-columns:34px minmax(0,1fr)}
+  .msg.mine{grid-template-columns:minmax(0,1fr) 34px}
+  .gameMode .bubble{font-size:calc(15px * var(--textScale))}
+  .fontToggle{padding-inline:5px;font-size:13px;height:32px}
+  .fontToggle .icon{display:none}
+  #fontMenu{top:49px}
+}
+@media(max-width:690px){
+  .gameMode .reader .pageText{font-size:calc(16px * var(--textScale))}
+}
+
+/* Keep the same input baseline during IME composition and asynchronous addressing. */
+.spelling{height:24px;white-space:nowrap}
+.spelling[hidden],.chatActions button[hidden],.wait .slow[hidden]{display:none}
+.spelling .chatTips{color:var(--brand);background:#eef4ed;gap:4px;padding-inline:7px;flex:none}
+.firstTips{max-width:32em;margin:14px auto 0;color:#466459;font-size:13px;line-height:1.75}
+.firstTips span{display:block}
+/* The starter scrolls away with the introduction. No overlay or extra row in chat. */
+.starter{margin:14px 18px 0;padding:0 17px;border:1px solid #d5e2d8;border-radius:13px;
+  background:linear-gradient(105deg,#edf5ee,#f8faf3);color:var(--brand)}
+.starter:has(+ .welcome .heroBand){margin-bottom:14px}
+.bookPane .byline{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+.bookPane .byline button{padding:4px 7px;flex:none;font-size:13px;background:#edf4ee;gap:4px}
+.starterTop,.starterTop button{display:flex;align-items:center}
+.starterTop{justify-content:space-between;gap:8px}
+.starterTop button{padding:9px 0;gap:5px;min-height:40px;white-space:nowrap}
+.starterTop button:hover{color:var(--accent)}
+.starterToggle{font-size:14px;font-weight:650}
+.starterToggle span,.starterTop .allTips{font-size:13px;font-weight:500}
+.starterToggle span{color:#527166}
+.starterToggle .icon+svg{margin-left:5px}
+.starterToggle[aria-expanded=true] .icon+svg{transform:rotate(180deg)}
+.tipList{display:grid;list-style:none;padding:0;margin:0;gap:11px 22px;color:#425f55;
+  font-size:max(13px,calc(14px * var(--textScale)));line-height:1.68}
+.tipList li{display:flex;gap:8px;align-items:baseline;overflow-wrap:anywhere}
+.tipList li>.icon{flex:none;align-self:flex-start;margin-top:.26em;color:#38725f}
+.tipList b{color:#194e42;margin-right:.55em}
+.starter .tipList{border-top:1px solid #d5e2d8;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;padding:10px 0 13px}
+#modal.guideDialog{width:min(610px,95vw)}
+.guideDialog section+section{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.guideDialog .dialogBody h3{font-size:15px;margin:0 0 9px}
+.guideDialog .dialogBody>.link{margin:14px 0 0}
+@container (max-width:620px){
+  .starter{margin:9px 10px 0;padding:0 12px}
+  .starter .tipList{grid-template-columns:minmax(0,1fr);gap:6px;padding:8px 0 11px;
+    font-size:max(13px,calc(13px * var(--textScale)))}
+  .starterTop button{min-height:37px}
+  .spelling .chatTips .icon{display:none}
+}
+.wait .slow{font-size:12px;color:#8e502e}
+.chatActions{display:flex;align-items:center;gap:6px;flex:none}
+.chatActions button:not(.square){background:#eaf1e9;padding:7px 10px;gap:5px;font-size:13px;white-space:nowrap;color:var(--brand);border-radius:8px}
+.chatActions button:hover,.chatActions #denseGoals[aria-expanded=true]{background:#d5e8df}
+#denseToggle[aria-pressed=true]{color:#fff;background:var(--brand)}
+.denseChat:not(.peekGoals) .goalBar{display:none}
+.denseChat .floorHeader{height:43px}
+.denseChat .roomBar{height:42px}
+.denseChat .chat{padding:3px 17px 12px}
+.denseChat .msg{max-width:1040px;margin-bottom:11px;gap:8px}
+.denseChat .msg>.avatar{width:30px;height:30px;font-size:15px}
+.denseChat .bubbleCol{max-width:min(88%,790px)}
+.denseChat .lineMeta{margin-bottom:2px;line-height:1.4}
+.denseChat .lineMeta .quickReply{min-height:23px}
+.gameMode .denseChat .bubble{font-size:calc(15px * var(--textScale));line-height:1.62;padding:7px 12px}
+.denseChat .compose:has(.draftGrip){padding:15px 14px 7px}
+.denseChat .spelling{margin-block:0 2px}
+.denseChat .inputRow{padding-block:5px;align-items:center}
+.denseChat .composeFoot{margin-top:5px}
+.denseChat .composeFoot .soft{padding-block:6px}
+.denseChat .divider{margin-block:9px}
+@container (max-width:640px){
+ .spelling button span,.chatActions #denseToggle .icon,.channels .icon{display:none}
+ .channels button{font-size:12px;padding-inline:6px}
+ .chatActions{gap:3px}
+ .roomBar{padding-inline:7px;gap:4px}
+ .chatActions button:not(.square){font-size:12px;padding:6px}
+ .chatActions .square{width:25px}
+ .denseChat .chat{padding-inline:9px}
+ .denseChat .bubbleCol{max-width:100%}
+ .denseChat .msg{margin-bottom:8px;gap:4px 6px}
+ .denseChat .msg .messageTools{margin-top:0}
+ .denseChat .msg .messageTools .square{height:24px}
+ .denseChat .compose:has(.draftGrip){padding:15px 10px max(env(safe-area-inset-bottom),7px)}
+ .denseChat .inputRow{padding-inline:10px 6px}
+ .gameMode .denseChat .bubble{font-size:calc(14px * var(--textScale));padding:6px 10px;line-height:1.56}
+ .spelling{gap:2px}
+ .spelling .replyHint{font-size:12px}
+ .wait:has(.slow:not([hidden])){flex-wrap:wrap}
+}
+
+mark.condition{background:linear-gradient(transparent 22%,#ffe99a 22% 96%,transparent 96%);color:#353820;font-weight:680}
+.publicRules{line-height:2}
+.pairAccess{background:#fff1ca;color:#755011;padding:5px 8px;border-radius:7px;font-weight:600}
+#modal.pairDialog{width:min(610px,95vw);max-height:90dvh;display:flex;flex-direction:column}
+#modal.pairDialog:not([open]){display:none}
+.pairDialog .dialogBar,.pairedTop{flex:none}
+.pairedHelp{min-height:0;overflow-y:auto}
+.pairedHelp p{line-height:1.8;margin-bottom:10px}
+.pairedHelp .privacy,.pairedTop{display:flex;align-items:center;gap:7px;color:var(--brand);font-size:14px}
+.pairedHelp .privacy{margin-bottom:10px}
+.pairedTop{justify-content:space-between;padding:10px 20px;background:var(--mist)}
+.pairedTop .soft{flex:none;background:var(--brand);color:white;padding:8px 14px}
+.pairList{display:grid;gap:8px;margin:18px 0}
+.pairList button{padding:13px 17px;justify-content:space-between}
+.pairedHelp .chatLine small{display:block;margin-bottom:3px}
+.pairedHelp .chatLine.pairedFill{background:#fff2cb}
+.pairedHelp .pairedTitle{margin-block:6px;font-weight:650}
+.pairedHelp .chatRecord{font-size:calc(15px * var(--textScale));line-height:1.65}
+@media(max-width:440px){.railHead:has(.pairAccess){padding-inline:10px;gap:3px}.railHead:has(.pairAccess)>div{gap:3px}.railHead:has(.pairAccess) .link{font-size:13px;padding-inline:5px}}
